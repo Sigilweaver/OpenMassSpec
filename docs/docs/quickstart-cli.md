@@ -137,6 +137,14 @@ read via `mzdata`). It runs the conformance harness from
 On failure, `ok` is `false` and `error_kind` names the conformance
 variant (for example, `PeakArrayLengthMismatch`).
 
+### Known issues
+
+- On mzML input, a spectrum with no scan start time (`MS:1000016`) is
+  read as retention time 0 s, because `mzdata` does not report the term
+  as missing. A run with no times at all therefore passes the retention
+  time checks, and a run where only some spectra lack a time can fail with
+  a `RetentionTimeNonMonotonic` error instead of a missing-time error.
+
 ## Profile a run
 
 ```sh
