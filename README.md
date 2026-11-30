@@ -19,6 +19,8 @@
 > vendor SDKs, no Windows-only DLLs, no binary blobs in your release
 > pipeline.
 
+If OpenMassSpec is useful to you, starring the repo helps other people find it.
+
 ## The stack
 
 | Layer | Crate | What it does |
