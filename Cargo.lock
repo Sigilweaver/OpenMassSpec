@@ -838,6 +838,58 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
+name = "jiff"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
+dependencies = [
+ "jiff-core",
+ "jiff-static",
+ "jiff-tzdb-platform",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+ "windows-link",
+]
+
+[[package]]
+name = "jiff-core"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "jiff-tzdb"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "12e71a1b68a875a44a33bb7a1dd84392cb77145a3367a552a3cfe6a4f5cf3afc"
+
+[[package]]
+name = "jiff-tzdb-platform"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dc65b284afcfa8f6cf189c7274c805505314a7ab975c60e1f548bff56525420e"
+dependencies = [
+ "jiff-tzdb",
+]
+
+[[package]]
 name = "jobserver"
 version = "0.1.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -978,9 +1030,9 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
 name = "mzdata"
-version = "0.68.0"
+version = "0.69.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a19eddf13423e487c44d537db1bc31fa42774480925e3fda8864d52ba096d21"
+checksum = "a09045db267d00ffcdd4e4459b6eca4786e18e369f3fffc4d110a94cd7897739"
 dependencies = [
  "base64-simd",
  "bitflags",
@@ -1007,9 +1059,9 @@ dependencies = [
 
 [[package]]
 name = "mzdata-bindata"
-version = "0.68.0"
+version = "0.69.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa502ce9748b25201618f28454704d77e0283c31db2193cc725089a0e03cd033"
+checksum = "fed4c1376684264bbeb33371caefb9cc7e678bb615b57649b8fff30ce130f175"
 dependencies = [
  "base64-simd",
  "bytemuck",
@@ -1024,12 +1076,12 @@ dependencies = [
 
 [[package]]
 name = "mzdata-meta"
-version = "0.68.0"
+version = "0.69.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "29e8f2dd3d67f6bb778b2ac6a5bc8de9ffd32fdc7624a4dd91a951b072b1b554"
+checksum = "1f60377e608b1c4cd19103f7986c073c727d5b7419bfe45c0380d67331d296d6"
 dependencies = [
  "bitflags",
- "chrono",
+ "jiff",
  "log",
  "mzdata-bindata",
  "mzdata-param",
@@ -1040,9 +1092,9 @@ dependencies = [
 
 [[package]]
 name = "mzdata-param"
-version = "0.68.0"
+version = "0.69.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "993b4cc02f0ef8c6fe95a748776d68cf7753bca7d8e9d8b5d2dd77657b87b9b8"
+checksum = "dde04152cdbbb46e0d5e3cb194741d3db90791e899706fb6b7e5ad2b2c3b4c30"
 dependencies = [
  "log",
  "thiserror",
@@ -1050,9 +1102,9 @@ dependencies = [
 
 [[package]]
 name = "mzdata-spectrum"
-version = "0.68.0"
+version = "0.69.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0014e42b690fc8afb505887e0619ff1790b3824f82e441bc6bd6ac55a590aab5"
+checksum = "b9201de38335a99a1395f01b8cf94514880a78bddbd66821725508f793a29c5e"
 dependencies = [
  "identity-hash",
  "log",
