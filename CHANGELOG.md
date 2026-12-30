@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- Waters MassLynx directories with a lowercase `_header.txt` are recognized
+  on case-sensitive filesystems. This includes public data from PXD005960
+  and PXD081045.
+
 ## [3.0.0] - 2026-11-28
 
 OpenMassSpec 3.0.0 builds on `openmassspec-core` 4 and the six reader majors

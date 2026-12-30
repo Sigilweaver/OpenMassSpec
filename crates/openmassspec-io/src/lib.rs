@@ -101,8 +101,7 @@ pub enum VendorFormat {
     /// Bruker timsTOF TDF (directory ending in `.d/` containing
     /// `analysis.tdf` + `analysis.tdf_bin`).
     BrukerTdf,
-    /// Waters MassLynx bundle (directory ending in `.raw/` containing
-    /// `_HEADER.TXT`).
+    /// Waters MassLynx bundle (directory containing `_HEADER.TXT` or `_header.txt`).
     WatersRaw,
     /// Agilent MassHunter bundle (directory containing an `AcqData/`
     /// subdirectory with `MSScan.bin`).
@@ -172,7 +171,7 @@ pub fn detect_format(path: &Path) -> Option<Detected> {
             VendorFormat::BrukerTdf
         } else if path.join("AcqData").join("MSScan.bin").is_file() {
             VendorFormat::AgilentMassHunter
-        } else if path.join("_HEADER.TXT").is_file() {
+        } else if path.join("_HEADER.TXT").is_file() || path.join("_header.txt").is_file() {
             VendorFormat::WatersRaw
         } else {
             return None;
@@ -783,11 +782,19 @@ mod tests {
 
     #[test]
     fn detect_returns_waters_for_header_layout() {
-        let tmp = tempfile_dir();
-        std::fs::write(tmp.join("_HEADER.TXT"), b"$$ FAKE\n").unwrap();
-        let det = detect_format(&tmp).expect("detect");
-        assert_eq!(det.format, VendorFormat::WatersRaw);
-        let _ = std::fs::remove_dir_all(&tmp);
+        // PXD005960 and PXD081045 include all-lowercase bundles.
+        for name in ["_HEADER.TXT", "_header.txt"] {
+            let tmp = tempfile_dir();
+            let header = tmp.join(name);
+            std::fs::create_dir(&header).unwrap();
+            assert_eq!(detect_format(&tmp), None);
+            std::fs::remove_dir(&header).unwrap();
+            std::fs::write(header, b"$$ FAKE\n").unwrap();
+            let det = detect_format(&tmp).expect("detect");
+            assert_eq!(det.format, VendorFormat::WatersRaw);
+            assert_eq!(det.path, tmp);
+            std::fs::remove_dir_all(tmp).unwrap();
+        }
     }
 
     #[test]

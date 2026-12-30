@@ -8,7 +8,7 @@ signature of a supported vendor matches. The detection rules are:
 | ------- | --------- | ----------------------------------------------------------------- |
 | Bruker  | Directory | Contains `analysis.tdf` **and** `analysis.tdf_bin`.               |
 | Agilent | Directory | Contains `AcqData/MSScan.bin`.                                    |
-| Waters  | Directory | Contains `_HEADER.TXT`.                                           |
+| Waters  | Directory | Contains `_HEADER.TXT` or `_header.txt`.                         |
 | Thermo  | File      | First 18 bytes match the Finnigan header (see below).             |
 | SCIEX   | File      | `.wiff` extension (case-insensitive) with a sibling `<name>.wiff.scan` file. |
 | Shimadzu | File     | `.qgd` or `.lcd` extension (case-insensitive) whose first 8 bytes are the CFBF/OLE2 signature. |
