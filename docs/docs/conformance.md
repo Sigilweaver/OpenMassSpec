@@ -53,5 +53,6 @@ a human-readable summary; the `Display` impl is what
 
 The invariants listed here are part of the OpenMassSpec 0.x contract.
 Adding new invariants is a semver-minor change (a previously-accepted
-file may start failing); relaxing an invariant is a semver-major
-change. The exact wording of `Display` is **not** part of the API.
+file may start failing); relaxing an invariant for unmarked data is a
+semver-major change. Exempting values that a reader marks as a separate
+instrument measurement is a semver-minor change. The exact wording of `Display` is **not** part of the API.
