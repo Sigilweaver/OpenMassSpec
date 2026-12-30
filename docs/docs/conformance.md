@@ -24,6 +24,10 @@ every record:
    intensity flanking points).
 6. **No NaN.** Neither `mz` nor `intensity` contains NaN; intensity
    is non-negative.
+7. **Reported total and base-peak height match the arrays.** A record
+   with `summary_basis` set to `SummaryBasis::Instrument` is exempt from
+   this check only: its reader states that the values are a separate
+   instrument measurement. Records that do not set it are always checked.
 
 ## API
 

@@ -121,6 +121,8 @@ struct Derived {
     n_peaks: usize,
     total_ion_current: f64,
     base_peak: Option<(f64, f64)>,
+    calculated_tic: f64,
+    calculated_base_peak: Option<(f64, f64)>,
 }
 
 impl Spectrum {
@@ -129,6 +131,8 @@ impl Spectrum {
             n_peaks: rec.mz.len(),
             total_ion_current: rec.effective_tic(),
             base_peak: rec.effective_base_peak(),
+            calculated_tic: rec.array_tic(),
+            calculated_base_peak: rec.array_base_peak(),
         };
         Spectrum {
             rec,
@@ -189,6 +193,29 @@ impl Spectrum {
     #[getter]
     fn reported_base_peak_intensity(&self) -> PyResult<Option<f64>> {
         self.rec_ref().map(|r| r.base_peak_intensity)
+    }
+    /// Sum of `intensity`, whatever the instrument reported.
+    #[getter]
+    fn calculated_total_ion_current(&self) -> f64 {
+        self.derived.calculated_tic
+    }
+    /// m/z of the tallest point in `intensity`; `None` with no peaks.
+    #[getter]
+    fn calculated_base_peak_mz(&self) -> Option<f64> {
+        self.derived.calculated_base_peak.map(|t| t.0)
+    }
+    /// Height of the tallest point in `intensity`; `None` with no peaks.
+    #[getter]
+    fn calculated_base_peak_intensity(&self) -> Option<f64> {
+        self.derived.calculated_base_peak.map(|t| t.1)
+    }
+    /// What the `reported_*` values describe: `"instrument"` for a separate
+    /// measurement, `"arrays"` for the peak arrays, `None` when unknown.
+    #[getter]
+    fn summary_basis(&self) -> Option<&'static str> {
+        self.rec
+            .summary_basis
+            .map(openmassspec_core::SummaryBasis::as_str)
     }
     #[getter]
     fn inv_mobility(&self) -> PyResult<Option<f64>> {

@@ -126,12 +126,16 @@ read via `mzdata`). It runs the conformance harness from
 - equal-length m/z and intensity arrays,
 - equal-length mobility arrays (if present),
 - MS-level / polarity sanity,
-- precursor presence on MSn spectra.
+- precursor presence on MSn spectra,
+- a reported total and base peak that match the peaks. Spectra whose reader
+  marks those values as the instrument's own measurement (Thermo profile
+  scans, Agilent scans with a total but no peaks) are not compared, and
+  `validate` prints how many there were.
 
 `--json` emits a single JSON object suitable for `jq`:
 
 ```json
-{"ok":true,"input":"sample.mzML","kind":"mzML","spectrum_count":3047,"elapsed_sec":0.214}
+{"ok":true,"input":"sample.mzML","kind":"mzML","spectrum_count":3047,"summaries_not_compared":0,"elapsed_sec":0.214}
 ```
 
 On failure, `ok` is `false` and `error_kind` names the conformance

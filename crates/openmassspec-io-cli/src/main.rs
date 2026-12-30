@@ -699,23 +699,34 @@ fn run_validate(args: ValidateArgs) -> ExitCode {
     };
 
     let count = records.len();
+    let not_compared = instrument_summary_count(&records);
     let result = assert_iter_invariants(records);
     let elapsed = t_start.elapsed().as_secs_f64();
     match result {
         Ok(n) => {
-            emit_validate_result(args.json, &args.input, kind, n, Ok(()), elapsed);
+            emit_validate_result_full(
+                args.json,
+                &args.input,
+                kind,
+                n,
+                Ok(()),
+                None,
+                not_compared,
+                elapsed,
+            );
             ExitCode::SUCCESS
         }
         Err(e) => {
             let msg = format!("{}", e);
             let variant = conformance_variant(&e);
-            emit_validate_result_with_variant(
+            emit_validate_result_full(
                 args.json,
                 &args.input,
                 kind,
                 count,
                 Err(&msg),
                 Some(variant),
+                not_compared,
                 elapsed,
             );
             ExitCode::from(3)
@@ -747,16 +758,27 @@ fn emit_validate_result(
     result: Result<(), &str>,
     elapsed_sec: f64,
 ) {
-    emit_validate_result_with_variant(json, input, kind, spectrum_count, result, None, elapsed_sec);
+    emit_validate_result_full(
+        json,
+        input,
+        kind,
+        spectrum_count,
+        result,
+        None,
+        0,
+        elapsed_sec,
+    );
 }
 
-fn emit_validate_result_with_variant(
+#[allow(clippy::too_many_arguments)]
+fn emit_validate_result_full(
     json: bool,
     input: &Path,
     kind: &str,
     spectrum_count: usize,
     result: Result<(), &str>,
     variant: Option<&'static str>,
+    not_compared: usize,
     elapsed_sec: f64,
 ) {
     let ok = result.is_ok();
@@ -773,8 +795,8 @@ fn emit_validate_result_with_variant(
             format!(",\"error\":{:?}{}", err, variant_field)
         };
         println!(
-            "{{\"ok\":{},\"input\":{:?},\"kind\":\"{}\",\"spectrum_count\":{},\"elapsed_sec\":{:.3}{}}}",
-            ok, path_str, kind, spectrum_count, elapsed_sec, err_field
+            "{{\"ok\":{},\"input\":{:?},\"kind\":\"{}\",\"spectrum_count\":{},\"summaries_not_compared\":{},\"elapsed_sec\":{:.3}{}}}",
+            ok, path_str, kind, spectrum_count, not_compared, elapsed_sec, err_field
         );
     } else if ok {
         eprintln!(
@@ -787,4 +809,23 @@ fn emit_validate_result_with_variant(
     } else {
         eprintln!("FAIL: {} ({}): {}", input.display(), kind, err);
     }
+    if !json && not_compared > 0 {
+        eprintln!(
+            "note: on {not_compared} spectra the reported total and base peak are the \
+             instrument's own measurement and were not compared with the peaks"
+        );
+    }
+}
+
+/// Spectra whose declared total or base peak the conformance harness does not
+/// compare with the arrays, because the reader marks them as a separate
+/// instrument measurement.
+fn instrument_summary_count(records: &[SpectrumRecord]) -> usize {
+    records
+        .iter()
+        .filter(|r| {
+            r.summary_basis == Some(openmassspec_core::SummaryBasis::Instrument)
+                && (r.total_ion_current.is_some() || r.base_peak_intensity.is_some())
+        })
+        .count()
 }
