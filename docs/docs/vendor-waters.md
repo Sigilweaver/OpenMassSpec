@@ -6,10 +6,8 @@ runtime, no `DACServer.exe`).
 
 ## Detection
 
-A path is treated as Waters when:
-
-- the directory name ends in `.raw` (case-insensitive), and
-- the directory contains `_HEADER.TXT`.
+The detector checks for a file named `_HEADER.TXT` or `_header.txt`
+inside the directory. The directory name can have any extension.
 
 ## Covered features
 
