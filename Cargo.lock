@@ -1207,7 +1207,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 [[package]]
 name = "openaraw"
 version = "2.0.0"
-source = "git+https://github.com/Sigilweaver/OpenARaw?branch=feat%2Freported-totals#610dae4aba16cc368423e8a6880a35efe78a299c"
+source = "git+https://github.com/Sigilweaver/OpenARaw?branch=feat%2Freported-totals#d3cdcc9fe65769506eccadb3fa064b77fd7f49f7"
 dependencies = [
  "byteorder",
  "log",
@@ -1231,7 +1231,7 @@ dependencies = [
 [[package]]
 name = "openmassspec-core"
 version = "4.0.0"
-source = "git+https://github.com/Sigilweaver/OpenMassSpecCore?branch=feat%2Freported-totals#d49f0f8e1ebc4d70bcda846f6cb8e49078b6edf9"
+source = "git+https://github.com/Sigilweaver/OpenMassSpecCore?branch=feat%2Freported-totals#4c0b3a7662c91a8cb191959ca4a7e6f34f59e8a4"
 dependencies = [
  "flate2",
  "serde",
@@ -1304,7 +1304,7 @@ dependencies = [
 [[package]]
 name = "opentfraw"
 version = "4.0.0"
-source = "git+https://github.com/Sigilweaver/OpenTFRaw?branch=feat%2Freported-totals#dbe0e6b885a4843e22d81a5b097c933132fa138f"
+source = "git+https://github.com/Sigilweaver/OpenTFRaw?branch=feat%2Freported-totals#a1559b05b3abb7e62c792c10e45bc9712a70546b"
 dependencies = [
  "openmassspec-core",
  "roxmltree",

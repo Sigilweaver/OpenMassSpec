@@ -27,7 +27,7 @@ every record:
 7. **Reported total and base-peak height match the arrays.** A record
    with `summary_basis` set to `SummaryBasis::Instrument` is exempt from
    this check only: its reader states that the values are a separate
-   instrument measurement. Records that do not set it are always checked.
+   instrument measurement. A negative value still fails. Records that do not set it are always checked.
 
 ## API
 
