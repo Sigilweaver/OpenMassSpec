@@ -17,8 +17,8 @@ homepage = "https://sigilweaver.app/openmassspec/"
 documentation = "https://sigilweaver.app/openmassspec/docs/"
 
 [workspace.dependencies]
-openmassspec-core = "4.0.0"
-openmassspec-arrow = "4.0.0"
+openmassspec-core = "4.1.0"
+openmassspec-arrow = "4.0.1"
 opentfraw = "4.0.0"
 opentimstdf = "4.0.0"
 openwraw = "5.0.0"
@@ -26,10 +26,9 @@ openaraw = "2.0.0"
 opensxraw = "0.5.0"
 openszraw = "0.4.0"
 
-# Temporary: remove once openmassspec-core 4.1 and the matching opentfraw and
-# openaraw releases are published.
+# Temporary: remove once the matching opentfraw and openaraw releases are
+# published.
 [patch.crates-io]
-openmassspec-core = { git = "https://github.com/Sigilweaver/OpenMassSpecCore", branch = "feat/reported-totals" }
 opentfraw = { git = "https://github.com/Sigilweaver/OpenTFRaw", branch = "feat/reported-totals" }
 openaraw = { git = "https://github.com/Sigilweaver/OpenARaw", branch = "feat/reported-totals" }
 
