@@ -4,8 +4,35 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-31
+
+### Changed
+
+- Requires `openmassspec-core` 4.1.0, `opentfraw` 4.1.0 and `openaraw` 2.1.0.
+  They add TSQ 8000 Evo full scans (Thermo) and fix run-length profile blocks
+  from newer MassHunter versions (Agilent). See the
+  [OpenTFRaw](https://github.com/Sigilweaver/OpenTFRaw/blob/main/CHANGELOG.md)
+  and [OpenARaw](https://github.com/Sigilweaver/OpenARaw/blob/main/CHANGELOG.md)
+  changelogs.
+
+### Added
+
+- Python: `Spectrum.calculated_total_ion_current`, `calculated_base_peak_mz`
+  and `calculated_base_peak_intensity` always come from the peak arrays,
+  beside the existing `reported_*` values. `Spectrum.summary_basis` is
+  `"instrument"` where the reported values are a separate instrument
+  measurement.
+- `vendor2mzml validate` prints how many spectra carry such a measurement, as
+  `summaries_not_compared` with `--json`.
+
 ### Fixed
 
+- `vendor2mzml validate` no longer fails Thermo profile files, or Agilent
+  files that store a total on scans with no peaks, because the instrument's
+  total or base peak differs from the peaks
+  ([OpenTFRaw#102](https://github.com/Sigilweaver/OpenTFRaw/issues/102)).
+- mzML states a total ion current of `0.000000`, not `-0.000000`, for a
+  spectrum with no peaks and no reported total.
 - Waters MassLynx directories with a lowercase `_header.txt` are recognized
   on case-sensitive filesystems. This includes public data from PXD005960
   and PXD081045.

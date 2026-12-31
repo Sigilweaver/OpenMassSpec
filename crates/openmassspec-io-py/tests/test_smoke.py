@@ -139,6 +139,28 @@ def _first_spectra(path: Path, n: int, read_arrays_first: bool):
     return out
 
 
+@pytest.mark.parametrize("vendor", CORPORA)
+def test_calculated_values_come_from_the_arrays(vendor: str):
+    path = CORPORA[vendor]
+    if path is None:
+        pytest.skip(f"no corpus for {vendor}")
+    for spec in opio.iter_spectra(str(path)):
+        intensity = np.asarray(spec.intensity, dtype=np.float64)
+        assert spec.calculated_total_ion_current == pytest.approx(intensity.sum())
+        if len(intensity) == 0:
+            assert spec.calculated_base_peak_mz is None
+            assert spec.calculated_base_peak_intensity is None
+        else:
+            top = int(intensity.argmax())
+            assert spec.calculated_base_peak_mz == spec.mz[top]
+            assert spec.calculated_base_peak_intensity == intensity[top]
+        assert spec.summary_basis in (None, "arrays", "instrument")
+        if spec.summary_basis != "instrument" and spec.reported_total_ion_current is not None:
+            assert spec.reported_total_ion_current == pytest.approx(
+                spec.calculated_total_ion_current, rel=1e-4, abs=1e-4
+            )
+
+
 @pytest.mark.parametrize("vendor", ["thermo", "bruker", "waters"])
 def test_spectrum_getters_are_repeatable(vendor: str):
     path = CORPORA[vendor]

@@ -24,6 +24,10 @@ every record:
    intensity flanking points).
 6. **No NaN.** Neither `mz` nor `intensity` contains NaN; intensity
    is non-negative.
+7. **Reported total and base-peak height match the arrays.** A record
+   with `summary_basis` set to `SummaryBasis::Instrument` is exempt from
+   this check only: its reader states that the values are a separate
+   instrument measurement. A negative value still fails. Records that do not set it are always checked.
 
 ## API
 
@@ -49,5 +53,6 @@ a human-readable summary; the `Display` impl is what
 
 The invariants listed here are part of the OpenMassSpec 0.x contract.
 Adding new invariants is a semver-minor change (a previously-accepted
-file may start failing); relaxing an invariant is a semver-major
-change. The exact wording of `Display` is **not** part of the API.
+file may start failing); relaxing an invariant for unmarked data is a
+semver-major change. Exempting values that a reader marks as a separate
+instrument measurement is a semver-minor change. The exact wording of `Display` is **not** part of the API.

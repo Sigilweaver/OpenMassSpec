@@ -28,7 +28,15 @@ reader could not state one. `reported_total_ion_current`,
 `reported_base_peak_mz`, and `reported_base_peak_intensity` preserve the
 nullable source values. The existing `total_ion_current`, `base_peak_mz`,
 and `base_peak_intensity` properties compute a fallback from peaks when the
-source value is absent.
+source value is absent. `calculated_total_ion_current`,
+`calculated_base_peak_mz`, and `calculated_base_peak_intensity` always come
+from the `mz` and `intensity` arrays.
+
+The reported and calculated values can differ without a decoding error: on a
+Thermo profile scan the instrument's total does not describe the profile
+curve, and some Agilent scans store a positive total with no peaks.
+`summary_basis` is `"instrument"` on those spectra, and `None` where the
+reader does not say what the reported values describe.
 
 `precursor` contains `target_mz`, `selected_mz`, `isolation_width`,
 `charge`, `intensity`, `collision_energies`, `precursor_native_id`,

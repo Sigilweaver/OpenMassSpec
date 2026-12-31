@@ -122,6 +122,40 @@ fn validate_good_mzml_succeeds() {
         stdout.contains("\"spectrum_count\":3"),
         "stdout was: {stdout}"
     );
+    assert!(
+        stdout.contains("\"summaries_not_compared\":0"),
+        "stdout was: {stdout}"
+    );
+}
+
+/// The instrument's total on a Thermo profile scan does not describe the
+/// profile curve, so it does not fail the file (OpenTFRaw#102). The number of
+/// spectra left out of the comparison is reported.
+#[test]
+fn validate_thermo_profile_run_counts_what_it_did_not_compare() {
+    let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../corpus/thermo");
+    let raw = std::fs::read_dir(&root)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|e| e.path())
+        .find(|p| p.extension().is_some_and(|x| x.eq_ignore_ascii_case("raw")));
+    let Some(raw) = raw else {
+        assert!(
+            std::env::var("OPENMASSSPEC_REQUIRE_CORPUS").as_deref() != Ok("1"),
+            "OPENMASSSPEC_REQUIRE_CORPUS=1 but no fixture in {}",
+            root.display()
+        );
+        eprintln!("skipping: no Thermo fixture in {}", root.display());
+        return;
+    };
+    let (code, stdout) = validate_json(&raw);
+    assert_eq!(code, Some(0), "stdout was: {stdout}");
+    assert!(
+        stdout.contains("\"summaries_not_compared\":")
+            && !stdout.contains("\"summaries_not_compared\":0,"),
+        "stdout was: {stdout}"
+    );
 }
 
 #[test]

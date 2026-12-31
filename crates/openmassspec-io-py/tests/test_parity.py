@@ -144,10 +144,6 @@ def assert_spectrum_parity(vendor: str, shared, native_record) -> None:
                 assert native_mobility is None
             else:
                 np.testing.assert_array_equal(shared_mobility, native_mobility)
-        elif field.startswith("reported_base_peak") and len(shared.mz) == 0:
-            # A spectrum with no peaks states no base peak. The standalone
-            # reader still returns the value its scan record reported.
-            assert getattr(shared, field) is None, (vendor, shared.index, field)
         else:
             assert getattr(shared, field) == get_field(field), (vendor, shared.index, field)
     assert shared.native_id == native_id

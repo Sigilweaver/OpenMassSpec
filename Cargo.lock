@@ -1206,9 +1206,9 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "openaraw"
-version = "2.0.0"
+version = "2.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5fc090767814fd10076df9ed14ea2aeffeb596f9ee9380e45d45a4c4e95b277a"
+checksum = "69639271e9bfc38158fc8b14995c5f911f44816f71b333c6dc30bda8288a33ef"
 dependencies = [
  "byteorder",
  "log",
@@ -1219,9 +1219,9 @@ dependencies = [
 
 [[package]]
 name = "openmassspec-arrow"
-version = "4.0.0"
+version = "4.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "541863a12c181a0f2110e4c3decdd98b4b50c546be37e9890b5efb3e57a4e30c"
+checksum = "92b6a5375a40ad8f8c4cdad192921c9bbbc2959c99fd933734e86f782436dc75"
 dependencies = [
  "arrow-array",
  "arrow-schema",
@@ -1231,9 +1231,9 @@ dependencies = [
 
 [[package]]
 name = "openmassspec-core"
-version = "4.0.0"
+version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "02d7ef176e333695889260a1e0ebb1d42a53c064aa92dffd59cbacba28a551af"
+checksum = "d3b9f6a646852a503bdeb8aa9457b7d1246dca17c118fe5530a78cea1d14a3ea"
 dependencies = [
  "flate2",
  "serde",
@@ -1242,7 +1242,7 @@ dependencies = [
 
 [[package]]
 name = "openmassspec-io"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "openaraw",
  "openmassspec-arrow",
@@ -1257,7 +1257,7 @@ dependencies = [
 
 [[package]]
 name = "openmassspec-io-cli"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "clap",
  "flate2",
@@ -1268,7 +1268,7 @@ dependencies = [
 
 [[package]]
 name = "openmassspec-io-py"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "arrow",
  "numpy",
@@ -1305,9 +1305,9 @@ dependencies = [
 
 [[package]]
 name = "opentfraw"
-version = "4.0.0"
+version = "4.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "857171b9d28228bb4a48bbcaf96de9ee383f7329a3992cf5c874dc1619524aca"
+checksum = "48610cefc8d30acbe66f856998567e845633d0fdcbe7d8b563a42a11f021a421"
 dependencies = [
  "openmassspec-core",
  "roxmltree",
