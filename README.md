@@ -21,6 +21,22 @@
 
 If OpenMassSpec is useful to you, starring the repo helps other people find it.
 
+## Status
+
+OpenMassSpec is usable today and in active development, but it is not yet
+fully stable. Major versions may still change the API, and how far you can
+trust the output depends on the vendor. Pin a version, and check results
+against the vendor's software before relying on them.
+
+| Vendor | Status | Main limitation | Known issues |
+| --- | --- | --- | --- |
+| Thermo | Usable | MS level, polarity and precursor are wrong on 12% of our test files, mostly Orbitrap Fusion Lumos | [list](https://github.com/Sigilweaver/OpenTFRaw/blob/main/KNOWN_ISSUES.md) |
+| Bruker | Usable | PRM-PASEF frames are not converted, and TSF and BAF bundles are not supported | [list](https://github.com/Sigilweaver/OpenTimsTDF/blob/main/KNOWN_ISSUES.md) |
+| Waters | Usable, with care | m/z is not lock-mass corrected and is typically 30 to 100 ppm off | [list](https://github.com/Sigilweaver/OpenWRaw/blob/main/KNOWN_ISSUES.md) |
+| Agilent | Usable | Q-TOF m/z can be 10 to 20 ppm off without reference-mass correction, and MRM spectra have no precursor m/z | [list](https://github.com/Sigilweaver/OpenARaw/blob/main/KNOWN_ISSUES.md) |
+| SCIEX | Not ready for m/z work | m/z values are not reliable on any instrument, and MS level is wrong on TripleTOF and ZenoTOF | [list](https://github.com/Sigilweaver/OpenSXRaw/blob/main/KNOWN_ISSUES.md) |
+| Shimadzu | GC-MS and single quadrupole usable, others not ready | QTOF m/z values are wrong, and IT-TOF m/z is unverified | [list](https://github.com/Sigilweaver/OpenSZRaw/blob/main/KNOWN_ISSUES.md) |
+
 ## The stack
 
 | Layer | Crate | What it does |
@@ -55,7 +71,7 @@ The `vendor2mzml` CLI (crate `openmassspec-io-cli`) is not published to
 crates.io; install it from a release tag of this repository:
 
 ```sh
-cargo install --git https://github.com/Sigilweaver/OpenMassSpec --tag v2.1.2 openmassspec-io-cli
+cargo install --git https://github.com/Sigilweaver/OpenMassSpec --tag v3.0.0 openmassspec-io-cli
 ```
 
 The Rust library is on crates.io:
@@ -188,7 +204,7 @@ The source for that site is in [`docs/`](https://github.com/Sigilweaver/OpenMass
 
 ## Contributing
 
-Bug reports and PRs are welcome on any of the five repos. See
+Bug reports and PRs are welcome on any repo in the stack. See
 [SECURITY.md](https://github.com/Sigilweaver/OpenMassSpec/blob/main/SECURITY.md) for the security policy.
 
 This umbrella ships releases via [`scripts/release-stack.sh`](https://github.com/Sigilweaver/OpenMassSpec/blob/main/scripts/release-stack.sh)
