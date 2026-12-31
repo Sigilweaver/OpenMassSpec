@@ -1206,8 +1206,9 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 
 [[package]]
 name = "openaraw"
-version = "2.0.0"
-source = "git+https://github.com/Sigilweaver/OpenARaw?branch=feat%2Freported-totals#5daf4b196e2ccfc54171afd093002bca604b7378"
+version = "2.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "69639271e9bfc38158fc8b14995c5f911f44816f71b333c6dc30bda8288a33ef"
 dependencies = [
  "byteorder",
  "log",
@@ -1241,7 +1242,7 @@ dependencies = [
 
 [[package]]
 name = "openmassspec-io"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "openaraw",
  "openmassspec-arrow",
@@ -1256,7 +1257,7 @@ dependencies = [
 
 [[package]]
 name = "openmassspec-io-cli"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "clap",
  "flate2",
@@ -1267,7 +1268,7 @@ dependencies = [
 
 [[package]]
 name = "openmassspec-io-py"
-version = "3.0.0"
+version = "3.1.0"
 dependencies = [
  "arrow",
  "numpy",
@@ -1304,8 +1305,9 @@ dependencies = [
 
 [[package]]
 name = "opentfraw"
-version = "4.0.0"
-source = "git+https://github.com/Sigilweaver/OpenTFRaw?branch=feat%2Freported-totals#00963625c25c42f524fb061198755fe98419e0be"
+version = "4.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "48610cefc8d30acbe66f856998567e845633d0fdcbe7d8b563a42a11f021a421"
 dependencies = [
  "openmassspec-core",
  "roxmltree",

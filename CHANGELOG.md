@@ -4,6 +4,17 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-31
+
+### Changed
+
+- Requires `openmassspec-core` 4.1.0, `opentfraw` 4.1.0 and `openaraw` 2.1.0.
+  They add TSQ 8000 Evo full scans (Thermo) and fix run-length profile blocks
+  from newer MassHunter versions (Agilent). See the
+  [OpenTFRaw](https://github.com/Sigilweaver/OpenTFRaw/blob/main/CHANGELOG.md)
+  and [OpenARaw](https://github.com/Sigilweaver/OpenARaw/blob/main/CHANGELOG.md)
+  changelogs.
+
 ### Added
 
 - Python: `Spectrum.calculated_total_ion_current`, `calculated_base_peak_mz`

@@ -7,7 +7,7 @@ members = [
 ]
 
 [workspace.package]
-version = "3.0.0"
+version = "3.1.0"
 edition = "2021"
 rust-version = "1.95"
 authors = ["Nathan Riley <git@nathanriley.com>"]
@@ -19,18 +19,12 @@ documentation = "https://sigilweaver.app/openmassspec/docs/"
 [workspace.dependencies]
 openmassspec-core = "4.1.0"
 openmassspec-arrow = "4.0.1"
-opentfraw = "4.0.0"
+opentfraw = "4.1.0"
 opentimstdf = "4.0.0"
 openwraw = "5.0.0"
-openaraw = "2.0.0"
+openaraw = "2.1.0"
 opensxraw = "0.5.0"
 openszraw = "0.4.0"
-
-# Temporary: remove once the matching opentfraw and openaraw releases are
-# published.
-[patch.crates-io]
-opentfraw = { git = "https://github.com/Sigilweaver/OpenTFRaw", branch = "feat/reported-totals" }
-openaraw = { git = "https://github.com/Sigilweaver/OpenARaw", branch = "feat/reported-totals" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
